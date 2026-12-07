@@ -77,6 +77,11 @@ for (const part of ['TEMPLATE:', 'WORKFLOW:', 'TOOLS:', 'seed 48151623', 'SOUND:
     throw new Error(`entry is missing required part: ${part}`);
   }
 }
+// The formula must be applied to the published example story, scene by
+// scene, not left as an abstract recipe (judge criterion 5).
+if (!/Milo/.test(entry) || !/lantern/i.test(entry)) {
+  throw new Error('entry must apply the formula to the Milo example story');
+}
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
